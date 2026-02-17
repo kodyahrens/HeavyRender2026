@@ -41,7 +41,7 @@ body {
   transform: perspective(500px) rotateX(60deg);
   transform-origin: center bottom;
   opacity: 0.3;
-  animation: gridMove 20s linear infinite;
+  animation: gridMove 40s linear infinite;
 }
 
 @keyframes gridMove {
@@ -50,6 +50,13 @@ body {
   }
   100% {
     transform: perspective(500px) rotateX(60deg) translateY(60px);
+  }
+}
+
+/* Ensure consistent animation speed across devices */
+@media (prefers-reduced-motion: no-preference) {
+  .retro-grid {
+    animation: gridMove 40s linear infinite;
   }
 }
 
@@ -74,7 +81,7 @@ body {
   filter: 
     drop-shadow(0 0 30px rgba(105, 183, 243, 0.7))
     drop-shadow(0 0 60px rgba(3, 17, 89, 0.5));
-  animation: logoGlow 3s ease-in-out infinite;
+  animation: logoGlow 6s ease-in-out infinite;
 }
 
 @keyframes logoGlow {
@@ -105,7 +112,7 @@ body {
     rgba(3, 17, 89, 0.3) 50%,
     transparent 70%
   );
-  animation: pulse 4s ease-in-out infinite;
+  animation: pulse 8s ease-in-out infinite;
   pointer-events: none;
   z-index: -1;
 }
@@ -121,9 +128,14 @@ body {
   }
 }
 
+/* Slower pulse animation */
+.glow-effect {
+  animation: pulse 8s ease-in-out infinite;
+}
+
 /* Tagline */
 .tagline {
-  font-size: clamp(0.9rem, 3vw, 1.5rem);
+  font-size: clamp(1rem, 3.5vw, 1.5rem);
   font-weight: 400;
   letter-spacing: 0.3em;
   background: linear-gradient(90deg, #69B7F3 0%, #031159 50%, #69B7F3 100%);
@@ -131,7 +143,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShift 3s ease-in-out infinite, glowPulse 2s ease-in-out infinite;
+  animation: gradientShift 6s ease-in-out infinite, glowPulse 4s ease-in-out infinite;
   filter: drop-shadow(0 0 10px rgba(105, 183, 243, 0.8));
 }
 
@@ -168,7 +180,7 @@ body {
     rgba(255, 255, 255, 0.1),
     transparent
   );
-  animation: scan 8s linear infinite;
+  animation: scan 16s linear infinite;
   pointer-events: none;
 }
 
@@ -183,15 +195,42 @@ body {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .coming-soon-container {
+    align-items: flex-start;
+    padding-top: 15vh;
+  }
+  
+  .content {
+    width: 100%;
+  }
+  
   .logo-image {
     max-width: 85vw;
   }
   
   .tagline {
-    letter-spacing: 0.2em;
+    font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+    letter-spacing: 0.25em;
   }
   
   .logo-container {
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  /* Ensure animations run at same speed on mobile */
+  .retro-grid {
+    animation-duration: 40s;
+  }
+  
+  .logo-image {
+    animation-duration: 6s;
+  }
+  
+  .glow-effect {
+    animation-duration: 8s;
+  }
+  
+  .scan-line {
+    animation-duration: 16s;
   }
 }
